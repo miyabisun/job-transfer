@@ -1,0 +1,213 @@
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #111827;
+  --muted: #4b5563;
+  --rule: #1f2937;
+  --rule-light: #9ca3af;
+  --paper: #ffffff;
+  --desk: #e5e7eb;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family:
+    'Noto Serif CJK JP',
+    'Hiragino Mincho ProN',
+    'Yu Mincho',
+    'BIZ UDPMincho',
+    serif;
+  font-size: 10.5pt;
+  line-height: 1.9;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  background: var(--desk);
+  padding: 12mm 0;
+}
+
+.sheet {
+  width: 210mm;
+  height: 296mm;
+  margin: 0 auto;
+  padding: 22mm 24mm 20mm;
+  background: var(--paper);
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media print {
+  body {
+    background: none;
+    padding: 0;
+  }
+
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+  }
+}
+
+.doc-date {
+  margin: 0 0 10mm;
+  text-align: right;
+  font-size: 10pt;
+}
+
+.recipient {
+  margin-bottom: 12mm;
+}
+
+.recipient-company {
+  margin: 0;
+  font-size: 12pt;
+  font-weight: 600;
+}
+
+.recipient-charge {
+  margin: 1mm 0 0;
+  font-size: 10.5pt;
+}
+
+.doc-title {
+  margin: 2mm 0 12mm;
+  padding-bottom: 2.5mm;
+  text-align: center;
+  font-size: 18pt;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  border-bottom: 1.5pt double var(--rule);
+}
+
+.doc-body {
+  font-size: 10.5pt;
+  line-height: 2;
+}
+
+.doc-body p {
+  margin: 0 0 4mm;
+  text-align: justify;
+}
+
+.salutation {
+  margin-bottom: 3mm;
+}
+
+.doc-body .closing {
+  margin-top: 4mm;
+  text-align: right;
+}
+
+.details-section {
+  margin-top: 8mm;
+}
+
+.details-heading {
+  margin: 0 0 4mm;
+  text-align: center;
+  font-size: 10.5pt;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+}
+
+.details-list {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 auto;
+}
+
+.details-list th,
+.details-list td {
+  padding: 2mm 2mm;
+  vertical-align: top;
+  font-weight: 400;
+  border-bottom: 0.5pt solid #e5e7eb;
+}
+
+.details-list th {
+  width: 34mm;
+  color: var(--muted);
+  text-align: left;
+}
+
+.details-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.details-end {
+  margin: 4mm 0 0;
+  text-align: right;
+}
+
+.sender-section {
+  margin-top: auto;
+  padding-top: 10mm;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sender-table {
+  width: 124mm;
+  border-collapse: collapse;
+}
+
+.sender-table th,
+.sender-table td {
+  padding: 2.2mm 2mm;
+  border-bottom: 0.6pt solid var(--rule-light);
+  vertical-align: middle;
+  font-weight: 400;
+  font-size: 10pt;
+}
+
+.sender-table th {
+  width: 24mm;
+  text-align: left;
+  color: var(--muted);
+}
+
+.sender-name-cell {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4mm;
+}
+
+.sender-name {
+  font-size: 12pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.seal-box {
+  width: 11mm;
+  height: 11mm;
+  border: 0.7pt solid var(--rule-light);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8.5pt;
+  color: var(--muted);
+  flex-shrink: 0;
+}

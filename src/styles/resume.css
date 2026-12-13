@@ -1,0 +1,402 @@
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #111827;
+  --muted: #4b5563;
+  --border-strong: #1f2937;
+  --border-thin: #6b7280;
+  --border-dashed: #9ca3af;
+  --tint: #f8fafc;
+  --paper: #ffffff;
+  --desk: #e5e7eb;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family:
+    'Noto Sans CJK JP',
+    'Hiragino Kaku Gothic ProN',
+    'BIZ UDPGothic',
+    'Yu Gothic',
+    'Meiryo',
+    sans-serif;
+  font-size: 9pt;
+  line-height: 1.4;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  background: var(--desk);
+  padding: 12mm 0;
+}
+
+.sheet {
+  width: 210mm;
+  height: 296mm;
+  margin: 0 auto 10mm;
+  padding: 12mm 14mm;
+  background: var(--paper);
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+
+.sheet:last-child {
+  margin-bottom: 0;
+  page-break-after: auto;
+  break-after: auto;
+}
+
+@media print {
+  body {
+    background: none;
+    padding: 0;
+  }
+
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+  }
+}
+
+/* Header */
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 3mm;
+}
+
+.resume-title {
+  margin: 0;
+  font-size: 16pt;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+}
+
+.resume-date {
+  margin: 0;
+  font-size: 8.5pt;
+  color: var(--ink);
+}
+
+/* Personal + Photo grid */
+.personal-grid {
+  display: grid;
+  grid-template-columns: 1fr 34mm;
+  gap: 4mm;
+  align-items: start;
+}
+
+.form-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border: 1.2pt solid var(--border-strong);
+}
+
+.form-table th,
+.form-table td {
+  border: 0.5pt solid var(--border-thin);
+  padding: 1mm 2.2mm;
+  vertical-align: middle;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.personal-table .col-label {
+  width: 20mm;
+}
+
+.personal-table .col-gender {
+  width: 24mm;
+}
+
+.personal-table .label-cell {
+  width: 20mm;
+  font-size: 7.5pt;
+  color: var(--muted);
+  text-align: left;
+  padding-left: 2mm;
+}
+
+.personal-table .row-kana td,
+.personal-table .row-kana th {
+  height: 7mm;
+  border-bottom: 0.5pt dashed var(--border-dashed);
+}
+
+.personal-table .kana-value {
+  font-size: 8pt;
+}
+
+.personal-table .row-name td,
+.personal-table .row-name th {
+  height: 18mm;
+}
+
+.personal-table .name-value {
+  font-size: 15pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.personal-table .row-birth td,
+.personal-table .row-birth th {
+  height: 11.5mm;
+}
+
+.personal-table .birth-value {
+  font-size: 9pt;
+  padding-left: 4mm;
+}
+
+.personal-table .gender-cell {
+  width: 24mm;
+  text-align: center;
+  vertical-align: top;
+  padding: 1mm 1.5mm;
+}
+
+.gender-label {
+  font-size: 7pt;
+  color: var(--muted);
+  text-align: left;
+}
+
+.gender-value {
+  font-size: 9.5pt;
+  margin-top: 1mm;
+  min-height: 4.5mm;
+}
+
+/* Portrait photo */
+.photo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 0.5mm;
+}
+
+.photo-image {
+  width: 30mm;
+  height: 40mm;
+  object-fit: cover;
+  display: block;
+  border: 0.6pt solid var(--border-thin);
+}
+
+.photo-placeholder {
+  width: 30mm;
+  height: 40mm;
+  border: 0.8pt dashed var(--border-dashed);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--muted);
+  font-size: 6.8pt;
+  line-height: 1.5;
+  padding: 2mm;
+}
+
+/* Address & Contact */
+.address-table {
+  margin-top: 2.5mm;
+}
+
+.address-table .col-label {
+  width: 20mm;
+}
+
+.address-table .col-main {
+  width: 112mm;
+}
+
+.address-table .col-side {
+  width: 50mm;
+}
+
+.address-table .label-cell {
+  font-size: 7.5pt;
+  color: var(--muted);
+  vertical-align: top;
+  padding-top: 1.3mm;
+}
+
+.address-table .sub-note {
+  display: block;
+  font-size: 6.2pt;
+  line-height: 1.25;
+  margin-top: 0.8mm;
+}
+
+.address-table .row-kana td,
+.address-table .row-kana th {
+  height: 6.5mm;
+  border-bottom: 0.5pt dashed var(--border-dashed);
+}
+
+.address-table .row-address td,
+.address-table .row-address th {
+  height: 16.5mm;
+  vertical-align: top;
+  padding-top: 1.4mm;
+}
+
+.address-table .row-divider td,
+.address-table .row-divider th {
+  border-top: 1pt solid var(--border-strong);
+}
+
+.zip-line {
+  font-size: 8.5pt;
+  margin-bottom: 0.8mm;
+}
+
+.address-line {
+  font-size: 9.2pt;
+  line-height: 1.35;
+}
+
+.side-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+}
+
+.side-label {
+  font-size: 7pt;
+  color: var(--muted);
+}
+
+.side-value {
+  font-size: 8.5pt;
+  word-break: break-all;
+}
+
+/* History & License tables */
+.history-table,
+.license-table {
+  margin-top: 3.5mm;
+}
+
+.resume-page-2 .history-table {
+  margin-top: 0;
+}
+
+.history-table thead th,
+.license-table thead th {
+  height: 7mm;
+  background: var(--tint);
+  font-size: 8.2pt;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 1pt solid var(--border-strong);
+}
+
+.col-year {
+  width: 17mm;
+}
+
+.col-month {
+  width: 11mm;
+}
+
+.history-table tbody td,
+.license-table tbody td {
+  height: 8.8mm;
+  font-size: 8.8pt;
+}
+
+.cell-year,
+.cell-month {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-detail {
+  padding-left: 3mm;
+}
+
+.cell-heading {
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+}
+
+.cell-end {
+  text-align: right;
+  padding-right: 4mm;
+}
+
+/* Footnote on page 1 */
+.mhlw-note {
+  margin: 2mm 0 0;
+  font-size: 7.2pt;
+  color: var(--muted);
+}
+
+/* Free-form boxes on page 2 */
+.content-box {
+  margin-top: 4mm;
+  border: 1.2pt solid var(--border-strong);
+}
+
+.content-box-header {
+  padding: 1.4mm 3mm;
+  background: var(--tint);
+  border-bottom: 0.6pt solid var(--border-thin);
+  font-size: 8pt;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.content-box-body {
+  padding: 3mm 4mm;
+  font-size: 8.8pt;
+  line-height: 1.65;
+}
+
+.motivation-body {
+  min-height: 67mm;
+}
+
+.requests-body {
+  min-height: 36mm;
+}
+
+.content-group + .content-group {
+  margin-top: 3mm;
+}
+
+.content-subheading {
+  margin: 0 0 1mm;
+  font-size: 8.2pt;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.content-paragraph {
+  margin: 0 0 1.4mm;
+  white-space: pre-wrap;
+}
+
+.content-paragraph:last-child {
+  margin-bottom: 0;
+}

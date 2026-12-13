@@ -1,21 +1,25 @@
 {
   "name": "job-transfer",
-  "version": "1.0.0",
-  "description": "日本では**JIS Z 8303「帳票の設計基準」の附属書A**として定義されている。",
-  "main": "index.js",
-  "scripts": {
-    "start": "lsc bin/serve.ls",
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "version": "2.0.0",
+  "description": "HTML/CSS (@page print CSS) と標準 Node.js ESM で履歴書（厚生労働省様式例）・内定承諾書の PDF を生成するテンプレート集",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "express": "^4.15.3",
-    "livescript": "^1.5.0",
-    "moment": "^2.18.1",
-    "prelude-ls": "^1.1.2",
-    "pug": "^2.0.0-rc.2",
-    "stylus": "^0.54.5"
-  }
+  "scripts": {
+    "build": "node bin/build.mjs",
+    "dev": "node bin/serve.mjs",
+    "start": "node bin/serve.mjs",
+    "pdf": "node bin/pdf.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "resume",
+    "japanese-resume",
+    "mhlw",
+    "print-css",
+    "pdf",
+    "nodejs"
+  ],
+  "license": "ISC"
 }

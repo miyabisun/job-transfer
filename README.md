@@ -1,178 +1,104 @@
-# Overview
+# job-transfer
 
-このプロジェクトは履歴書を中心に、  
-就職活動で利用する資料のテンプレートをまとめたものである。
+HTML / CSS（`@page` print CSS）と標準 Node.js（ESM・外部 npm 依存ゼロ）で、就職・転職活動に使う応募書類の HTML および PDF を生成するテンプレート集です。
 
-Node.js を利用してHTMLベースの様式を作成し、  
-それをPDFに変換することを目標としている。
+- **履歴書（厚生労働省履歴書様式例準拠）**: A4 縦 2 枚構成。性別は任意記載（空なら未記載）、通勤時間や扶養家族などの項目を強制しない柔軟な構成です。
+- **内定承諾書**: A4 縦 1 枚で端正に収まるビジネス文書様式。時候の挨拶・入社予定日・同封書類・署名押印欄に対応します。
 
-# Examples
+## サンプル PDF
 
-- [履歴書](https://github.com/miyabisun/job-transfer/blob/master/examples/resume.pdf)
-- [内定承諾書](https://github.com/miyabisun/job-transfer/blob/master/examples/decision-acceptance.pdf)
+`data-template/` のダミーデータから生成したサンプルです。
 
-# Installation
+- [履歴書（examples/resume.pdf）](examples/resume.pdf)
+- [内定承諾書（examples/decision-acceptance.pdf）](examples/decision-acceptance.pdf)
 
-```Bash
-$ node -v
-v7.2.1
+## 動作環境
 
-$ docker -v
-Docker version 17.06.0-ce, build 02c1d87
+- **Node.js 22 以上**（標準モジュールのみで動作するため `npm install` は不要です）
+- **PDF 自動生成を使う場合**: `chrome-headless-shell`、`chromium`、または `google-chrome` のいずれか（`CHROME_PATH` 環境変数での明示指定にも対応）
 
-$ git clone https://github.com/miyabisun/job-transfer.git
+## 使い方
 
-$ cd job-transfer
+### 1. データを準備する
 
-$ npm install -D
+`data-template/` を `data/` にコピーして自分の内容へ編集します（`data/` は `.gitignore` 対象です）。`data/` が存在しない場合は `data-template/` が使われます。
+
+```bash
+git clone https://github.com/miyabisun/job-transfer.git
+cd job-transfer
+cp -R data-template data
 ```
 
-# Usage
+### 2. ローカルプレビューで確認する
 
-手順は以下の通り
-
-1. 個人情報を設定
-2. ブラウザでの確認
-3. PDFを作成
-
-## 1. 個人情報を設定
-
-まずはdataフォルダをプロジェクトルートに作成する必要がある。  
-data-templateというフォルダを準備しているので、これらをコピーすることで簡単に始める事が可能。
-
-```Bash
-$ cd job-transfer
-
-$ cp -R data-template data
+```bash
+npm run dev
+# または npm start
 ```
 
-### 履歴書を作成する場合
+`http://127.0.0.1:3000/` をブラウザで開くと、履歴書（`/resume`）と内定承諾書（`/decision-acceptance`）を確認できます。`data/` を編集してリロードすると即座に反映され、ブラウザの印刷（`Ctrl+P` / `Cmd+P`）からそのまま PDF 保存できます。
 
-必要なファイルは下記
+### 3. 静的 HTML を出力する
 
-- data/photo.jpg: 自身の顔写真
-- data/personal.json: 個人情報
-  - name: 氏名
-  - name_kana: 氏名 (ひらがな)
-  - birthday: 誕生日 (YYYY/MM/DD)
-  - sex: "男" or "女"
-  - zip_code: 郵便番号 (XXX-YYYY)
-  - address: 住所 (例: "東京都 A区 1-2-3 Bマンション101号")
-  - address_kana: 住所 (ひらがな)
-  - phone: 電話番号
-  - mail: メールアドレス
-- data/histories.json: 学歴・職歴 (オブジェクトの配列)
-  - name: "学歴" or "職歴"
-  - histories: 履歴 (オブジェクトの配列)
-    - year: 年 (YYYY)
-    - month: 月 (M)
-    - detail: 詳細 (例: "X県立 Y中学校 卒業")
-- data/licenses.json: 資格 (オブジェクトの配列)
-  - year: 年 (YYYY)
-  - month: 月 (M)
-  - name: 詳細 (例: 普通自動車免許)
-- data/requests.json: 志望動機・自己PR等
-  - reasons: 文字列の配列 (例: ["御社のXXXに共感し..."])
-  - requests: 文字列の配列 (例: ["特になし"])
-  - PR: 文字列の配列 (例: ["高校ではXXX部に所属し..."])
-  - commuting_time: 通勤時間 (例: "約 1 時間")
-
-### 内定承諾書を作成する場合
-
-必要なファイルは下記
-
-- data/seasonal_greetings.json: 添え状に使う時候の挨拶 (デフォルトのままで良ければ修正する必要なし)
-- data/personal.json: 個人情報
-  - name: 氏名
-  - zip_code: 郵便番号 (XXX-YYYY)
-  - address: 住所 (例: "東京都 A区 1-2-3 Bマンション101号")
-  - phone: 電話番号
-  - mail: メールアドレス
-- data/target.json: 会社情報
-  - name: 会社名
-  - charge: 担当者名
-  - items: 送付物 (文字列の配列)
-
-## 2. ブラウザでの確認
-
-下記のコマンドでNode.jsを利用して簡易的なWebサーバーを構築することが可能。  
-3000番ポートにアクセスする事で閲覧出来る。  
-`Ctrl + P`等のショートカットキーで直接印刷(PDF)にしてもいい。
-
-```Bash
-$ cd job-transfer
-
-$ npm start
-
-> job-transfer@1.0.0 start /Users/miyabi/private/job-transfer
-> lsc bin/serve.ls
-
-get ready.
-access to http://localhost:3000/
+```bash
+npm run build
 ```
 
-## 3. PDFを作成
+`dist/` 配下に自己完結した静的 HTML（`index.html`、`resume.html`、`decision-acceptance.html`）が出力されます。
 
-※現在未実装
+### 4. PDF を自動生成する
 
-下記コマンドでdist配下にPDFを生成する予定。
-
-```Bash
-$ cd job-transfer
-
-$ npm run build
-
-$ ls dist
+```bash
+npm run pdf
 ```
 
-# Dependences
+Headless Chrome / Chromium を自動検出し、`dist/resume.pdf` と `dist/decision-acceptance.pdf` を生成します。
 
-- [Node.js](https://nodejs.org/ja/)
-- [Express](http://expressjs.com/ja/)
-- [Pug](https://pugjs.org/api/getting-started.html)
-- [Stylus](http://stylus-lang.com/)
-- [LiveScript](http://livescript.net/)
+CLI オプションでデータディレクトリ・出力先・基準日を指定できます。
 
-# 参考資料等
+```bash
+node bin/pdf.mjs --data data --out dist --date 2026-04-01
+```
 
-## 履歴書
+### 5. テストを実行する
 
-日本では**JIS Z 8303「帳票の設計基準」の附属書A**として定義されている。  
-様式は市販のものとWikipediaの記事を参考に用意した。
+```bash
+npm test
+```
 
-- 氏名、ふりがな
-- 性別
-- 生年月日、満年齢
-- 郵便番号、現住所
-- 電話番号（固定・携帯電話）
-- 電子メールアドレス（記入欄のない場合もある）
-- 連絡先（現住所以外に連絡を希望する場合のみ記入）
-- 学歴、職歴
-- 資格、免許（運転免許証など）、検定○級（英検）、TOEIC○点など（資格名以外にも、認定団体の名称を書くことが多い）
-- 賞罰（最近の市販履歴書（JIS規格など）では記入欄を設けていない）
-- 志望の動機
-- 本人の希望（給料、職種、勤務時間、勤務地など）
-- 自己PR
-- 通勤時間
-- 扶養家族（配偶者除く）の人数（最近の市販履歴書には欄を設けていないものもある）
-- 配偶者およびその扶養義務の有無（最近の市販履歴書には欄を設けていないものもある）
-- 本人が未成年の場合は、保護者の氏名、郵便番号、住所、電話番号（最近の市販履歴書には記入欄を設けていないものもある）
+## データファイル仕様（`data/`）
 
-### 参考リンク
+すべての入力値は HTML エスケープされたうえでテンプレートへ差し込まれます。
 
-- [JIS Z 8303「帳票の設計基準」](http://kikakurui.com/z8/Z8303-2008-01.html)
-- [履歴書 - Wikipedia](https://ja.wikipedia.org/wiki/%E5%B1%A5%E6%AD%B4%E6%9B%B8)
+| ファイル | 用途 | 主なフィールド |
+|---|---|---|
+| `personal.json` | 個人情報（共通） | `name`, `name_kana`, `birthday` (`YYYY-MM-DD`), `sex`（任意・空欄可）, `zip_code`, `address`, `address_kana`, `phone`, `mail`, `contact`（任意・連絡先オブジェクト） |
+| `photo.jpg` | 履歴書の証明写真（任意） | `.jpg` / `.jpeg` / `.png` / `.webp` に対応。未配置時は貼付枠を表示 |
+| `histories.json` | 学歴・職歴 | `[{ name, histories: [{ year, month, detail }] }]` |
+| `licenses.json` | 免許・資格 | `[{ year, month, name }]` |
+| `requests.json` | 志望動機・自己PR・希望欄 | `reasons`（配列）, `PR`（配列）, `requests`（配列） |
+| `target.json` | 内定承諾書の宛先・条件 | `name`, `charge`（任意）, `joining_date`（任意・`YYYY-MM-DD`）, `items`（任意・配列） |
+| `seasonal_greetings.json` | 月別の時候の挨拶 | `"1"`〜`"12"` をキーとする文字列マップ |
 
-## 内定承諾書
+## 構成
 
-内定承諾書は多くの企業に内定すると企業の様式に従った内定承諾書が送付され、署名と押印をして返還というケースが多い。  
-しかし、独自フォーマットで良いので作って提出してくれという企業もあり、自ら作成することになったのでHTMLをベースにプロジェクト化することにした。  
-様式は参考リンクを元に独自のフォーマットで作成している。
+```text
+bin/
+  build.mjs          # 静的 HTML 生成 CLI
+  serve.mjs          # ローカル HTTP プレビューサーバ
+  pdf.mjs            # Headless Chrome による PDF 生成 CLI
+src/
+  format.mjs         # HTML エスケープ・日付整形・満年齢計算
+  data.mjs           # JSON・画像データ読み込み
+  browser.mjs        # Headless Chrome / Chromium 検出・PDF 出力
+  build.mjs          # ビルド処理本体
+  render-*.mjs       # 履歴書・内定承諾書・一覧ページの HTML 生成
+  styles/*.css       # @page print CSS・画面プレビュー用スタイル
+test/                # node:test による単体・統合テスト
+data-template/       # サンプル用ダミーデータ
+examples/            # 生成済みサンプル PDF
+```
 
-### 参考リンク
+## 参考資料
 
-- [内定承諾書の書き方 - 看護roo!](https://www.kango-roo.com/career/knowhow/decision/03.php)
-- [内定承諾書の添え状はどう書く？ 基本の書き方と例文 - フレッシャーズ マイナビ 学生の窓口](https://gakumado.mynavi.jp/freshers/articles/42187?page=2)
-- [内定承諾書の送り方や添え状と封筒の書き方 - 履歴書Do](http://www.rirekisyodo.com/job-hunt/joboffer-writtenconsent.html)
-- [時候の挨拶 - 手紙の書き方大事典](http://www.letter110.net/zikounoaisatsu/)
-
+- [新たな履歴書様式例の作成について（厚生労働省）](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/jakunen/rirekisho.html)
